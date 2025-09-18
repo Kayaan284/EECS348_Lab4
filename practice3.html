@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Practice 3 - Password Verification</title>
+</head>
+<body>
+    <h1>Practice 3 - Password Verification</h1>
+
+    <!-- Password inputs -->
+    <label for="pw1">Enter password:</label>
+    <input type="password" id="pw1"><br><br>
+
+    <label for="pw2">Re-enter password:</label>
+    <input type="password" id="pw2"><br><br>
+
+    <button onclick="checkPassword()">Verify</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkPassword() {
+            const pw1 = document.getElementById("pw1").value;
+            const pw2 = document.getElementById("pw2").value;
+            const result = document.getElementById("result");
+
+            if (pw1.length < 8) {
+                alert("Error: Password must be at least 8 characters long.");
+                result.textContent = "Password too short.";
+                result.style.color = "red";
+                return;
+            }
+
+            if (pw1 !== pw2) {
+                alert("Error: Passwords do not match.");
+                result.textContent = "Passwords do not match.";
+                result.style.color = "red";
+                return;
+            }
+
+            alert("Success: Passwords match!");
+            result.textContent = "Passwords match!";
+            result.style.color = "green";
+        }
+    </script>
+</body>
+</html>

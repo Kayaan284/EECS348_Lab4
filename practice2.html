@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Practice 2 - CSS Update</title>
+    <style>
+        #textBox {
+            border: 2px solid black;
+            padding: 10px;
+            width: 300px;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1>Practice 2 - CSS Update Page</h1>
+
+    <p>Use the controls below to change the <b>text color</b> and <b>width</b> of the box.</p>
+
+    <!-- Controls -->
+    <label for="colorInput">Text Color (CSS name or hex):</label>
+    <input type="text" id="colorInput" placeholder="e.g. red or #00ff00"><br><br>
+
+    <label for="widthInput">Width (px):</label>
+    <input type="number" id="widthInput" placeholder="e.g. 400"><br><br>
+
+    <button onclick="updateCSS()">Apply Changes</button>
+
+    <hr>
+
+    <!-- Target box -->
+    <div id="textBox">
+        This is the sample text. Change my color and width!
+    </div>
+
+    <script>
+        function updateCSS() {
+            const color = document.getElementById("colorInput").value;
+            const width = document.getElementById("widthInput").value;
+
+            const box = document.getElementById("textBox");
+
+            if (color) {
+                box.style.color = color;
+            }
+            if (width) {
+                box.style.width = width + "px";
+            }
+        }
+    </script>
+</body>
+</html>
